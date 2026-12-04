@@ -168,7 +168,7 @@ Other branches in this repository:
 | Branch | Contents |
 | ------ | -------- |
 | `Depi-SHR5-SWD5-S1` | **this section** — sessions 01–30 |
-| `Depi-SHR5-SWD5-S2` | sister section — sessions 01–33 (includes `ApiCall`, `MVC4`–`MVC9`, layered Web API, AI chat, JWT auth) |
+| `Depi-SHR5-SWD5-S2` | sister section — sessions 01–35 (includes `ApiCall`, `MVC4`–`MVC9`, layered Web API, AI chat, JWT auth with refresh tokens, email, pagination) |
 | `Depi-SHR4-SWD5` | graduated group — archived |
 | `main` | repo map + shared materials (`materials/`) |
 
