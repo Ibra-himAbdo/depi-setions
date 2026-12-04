@@ -10,8 +10,8 @@ gets exactly the sessions they need.
 
 | Branch | Who it's for | Contents |
 | ------ | ------------ | -------- |
-| [`Depi-SHR5-SWD5-S1`](https://github.com/Ibra-himAbdo/depi-setions/tree/Depi-SHR5-SWD5-S1) | **Section 1 (SWD5-S1)** | 28 sessions: C# basics → OOP → advanced C# → ADO.NET/Dapper → EF Core → HTML/CSS/JS → MVC1–MVC8 (Identity, roles, services, file upload) → Web API → layered Web API (EF Core, repositories, logging, error middleware) → unit of work + AI chat → JWT authentication |
-| [`Depi-SHR5-SWD5-S2`](https://github.com/Ibra-himAbdo/depi-setions/tree/Depi-SHR5-SWD5-S2) | **Section 2 (SWD5-S2)** | 33 sessions: same track extended with `ApiCall`, MVC4 (FluentValidation + full CRUD), MVC5 (toasts + form partials), MVC6–MVC9 (Identity, roles, file upload, service layer + `Result` pattern), a layered Web API (EF Core, repositories, logging, error middleware), AI chat, and JWT authentication |
+| [`Depi-SHR5-SWD5-S1`](https://github.com/Ibra-himAbdo/depi-setions/tree/Depi-SHR5-SWD5-S1) | **Section 1 (SWD5-S1)** | 30 sessions: C# basics → OOP → advanced C# → ADO.NET/Dapper → EF Core → HTML/CSS/JS → MVC1–MVC8 (Identity, roles, services, file upload) → Web API → layered Web API (EF Core, repositories, logging, error middleware) → unit of work + AI chat → JWT authentication → refresh tokens + email → pagination and search |
+| [`Depi-SHR5-SWD5-S2`](https://github.com/Ibra-himAbdo/depi-setions/tree/Depi-SHR5-SWD5-S2) | **Section 2 (SWD5-S2)** | 35 sessions: same track extended with `ApiCall`, MVC4 (FluentValidation + full CRUD), MVC5 (toasts + form partials), MVC6–MVC9 (Identity, roles, file upload, service layer + `Result` pattern), a layered Web API (EF Core, repositories, logging, error middleware), AI chat, JWT authentication, refresh tokens + email, and pagination and search |
 | `Depi-SHR4-SWD5` | graduated group | archived work, kept for the record |
 | `main` | everyone | the map + shared materials |
 
