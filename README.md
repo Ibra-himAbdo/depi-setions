@@ -1,11 +1,12 @@
 # DEPI — Section 2 (SWD5-S2) — Student Map
 
-A guided tour of the **33 sessions** in this section: C# fundamentals all the way
+A guided tour of the **35 sessions** in this section: C# fundamentals all the way
 to a layered ASP.NET Core MVC application with validation, full CRUD, toast
 notifications, ASP.NET Core Identity (users, roles, seeding, login),
 role-based authorization, a service layer with the Result pattern, a layered
 Web API with EF Core, repositories, logging and error middleware, an AI chat
-endpoint, and JWT authentication.
+endpoint, JWT authentication with refresh tokens, an email service, and
+paginated search with sorting.
 
 > **Branch:** `Depi-SHR5-SWD5-S2`
 > Everything for this section lives here — one folder per session.
@@ -63,7 +64,7 @@ dotnet run --project "21. MVC1/Demo.MVC"
 | 16 | `16. FromAdoToDapper` | Data access: raw ADO.NET → Dapper (`Ado_Net`) |
 | 17 | `17. EfCore` | Entity Framework Core + database-first scaffolding |
 
-### Part C — Web & API (sessions 18–33)
+### Part C — Web & API (sessions 18–35)
 
 | # | Folder | What you learn |
 | - | ------ | -------------- |
@@ -83,6 +84,8 @@ dotnet run --project "21. MVC1/Demo.MVC"
 | 31 | `31.API` | Layered API: `Demo.Core` / `Demo.Infrastructure` / `Demo.Services` / `Demo.API`, EF Core + SQL Server, generic repository, migrations + seeding, exception middleware, Serilog, Scalar |
 | 32 | `32.API` | Unit of work + transaction, Mapster mapping, category + todo item endpoint, AI chat endpoint (Groq), HTTP client factory |
 | 33 | `33.API` | JWT authentication: ASP.NET Core Identity, `AppUser`, `AddIdentityTables` migration, `TokenService`, login endpoint, `[Authorize]`, bearer scheme in Scalar, AI tools over the database |
+| 34 | `34.API` | Refresh tokens, cancellation tokens through repositories and controllers, MailKit email service, `IEmailService`, `/api/AuthContoller/Refresh-Token` |
+| 35 | `35.API` | Pagination: `Pagination<T>` + `PaginationDetiles`, normalized titles for search, filtering and sorting in `TodoItemRepository`, 10k dummy items seeded in batches, `dotnet-tools.json` |
 
 ### Session 31 in a nutshell
 
@@ -118,11 +121,33 @@ dotnet run --project "21. MVC1/Demo.MVC"
 - **AI tools** — `AisController` v2 uses `Microsoft.Extensions.AI` with function calling over the repositories (read categories, read todo items, mark a task completed).
 - **Secrets** — the API key and JWT secret are placeholders; replace `<your api key>` and `<your jwt secret key>` locally and never commit real values.
 
+### Session 34 in a nutshell
+
+`34.API` hardens the auth flow and adds email:
+
+- **Refresh tokens** — `AppUser` stores `RefreshToken` + `RefreshTokenExpiresOn`; `TokenService` creates a random token and the `UpdateUserWithRefreshToken` migration adds the columns.
+- **Refresh endpoint** — `POST /api/AuthContoller/Refresh-Token` returns a new access token and rotates the refresh token when needed.
+- **Cancellation** — `CancellationToken` flows from the controllers through the repositories and `CommitAsync`; the exception middleware logs cancelled requests instead of treating them as errors.
+- **Email** — `IEmailService` + `EmailService` send HTML mail through MailKit/SMTP using `EmailSettings` from configuration.
+- **Secrets** — the email address and app password are placeholders in `appsettings.json`.
+
+### Session 35 in a nutshell
+
+`35.API` makes the list endpoints ready for large data:
+
+- **Pagination** — `Pagination<T>` carries `PageIndex`, `PageSize`, `Count`, `TotalPages`, `HasNext` / `HasPrevious`; `PaginationDetiles` carries the request (`PageIndex`, `PageSize`, `Search`, `Sort`).
+- **Search** — `TodoItem.NoramlizedTitle` is stored in upper case; the repository filters on it so search is case-insensitive.
+- **Sorting** — `dueAsc`, `dueDesc`, `title`, `createAsc`, and newest-first by default.
+- **Endpoint** — `POST /api/TodoItems/pagination` returns one page plus the total count.
+- **Seed data** — startup inserts dummy todo items in batches of 500 until the table reaches 10,000, then clears the change tracker.
+- **Tooling** — `dotnet-tools.json` pins `dotnet-ef` for migrations.
+- **Secrets** — the connection string, JWT key, API key and email password are placeholders; fill in your own values locally.
+
 ## Suggested study order
 
 ```
 C# basics ─► OOP ─► advanced C# ─► data access ─► frontend ─► API ─► MVC/API
-   01–05      05–10      10–15         16–17      18,20     19     21–33
+   01–05      05–10      10–15         16–17      18,20     19     21–35
 ```
 
 Sessions 06–09 repeat sessions 01–05 with variations. Use them as **revision**
@@ -145,14 +170,16 @@ and extra practice, not as new topics.
 | 31 | Layered API: Core / Infrastructure / Services / API, EF Core repositories, migrations + seed data, exception middleware, Serilog, Scalar |
 | 32 | Unit of work + transactions, Mapster DTO mapping, AI chat endpoint with `IHttpClientFactory` |
 | 33 | JWT auth: Identity tables, `TokenService`, login endpoint, `[Authorize]`, Scalar bearer scheme, AI function calling |
+| 34 | Refresh tokens, cancellation tokens, MailKit email service, refresh endpoint |
+| 35 | Pagination + total count, normalized-title search, sorting, batched seed data, `dotnet-ef` tool manifest |
 
 ## Repo layout
 
 ```
-Depi-SHR5-SWD5-S2/          ← you are here (sessions 01–33)
+Depi-SHR5-SWD5-S2/          ← you are here (sessions 01–35)
 ├── 01. ConsoleApp1/
 ├── ...
-├── 33.API/
+├── 35.API/
 ├── .gitignore
 ├── LICENSE
 └── README.md               ← this map
@@ -162,8 +189,8 @@ Other branches in this repository:
 
 | Branch | Contents |
 | ------ | -------- |
-| `Depi-SHR5-SWD5-S1` | sister section — sessions 01–28 |
-| `Depi-SHR5-SWD5-S2` | **this section** — sessions 01–33 |
+| `Depi-SHR5-SWD5-S1` | sister section — sessions 01–30 |
+| `Depi-SHR5-SWD5-S2` | **this section** — sessions 01–35 |
 | `Depi-SHR4-SWD5` | graduated group — archived |
 | `main` | repo map + shared materials (`materials/`) |
 
