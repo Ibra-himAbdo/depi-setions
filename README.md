@@ -1,11 +1,12 @@
 # DEPI — Section 1 (SWD5-S1) — Student Map
 
-A guided tour of the **28 sessions** in this section: from C# basics to a layered
+A guided tour of the **30 sessions** in this section: from C# basics to a layered
 ASP.NET Core MVC application with validation, full CRUD, toast notifications,
 ASP.NET Core Identity, a service layer with the `Result` pattern, image upload,
 cascading dropdowns, a Web API with DTO validation, a layered Web API with
 EF Core, repositories, logging and error middleware, an AI chat endpoint with a
-unit of work and Mapster, and JWT authentication.
+unit of work and Mapster, JWT authentication with refresh tokens, an email
+service, and paginated search with sorting.
 
 > **Branch:** `Depi-SHR5-SWD5-S1`
 > Everything for this section lives here — one folder per session.
@@ -60,7 +61,7 @@ dotnet run --project "17. MVC1/Demo.MVC"
 | 13 | `13. FromAdoToDapper` | Data access from raw ADO.NET to Dapper |
 | 14 | `14. EfCore` | Entity Framework Core + database-first scaffolding (`EfCore_Scaffolding`) |
 
-### Part C — Web & API (sessions 15–28)
+### Part C — Web & API (sessions 15–30)
 
 | # | Folder | What you learn |
 | - | ------ | -------------- |
@@ -78,6 +79,30 @@ dotnet run --project "17. MVC1/Demo.MVC"
 | 26 | `26.API` | Layered API: `Dome.Core` / `Dome.Infrastructure` / `Dome.Services` / `Demo.API`, EF Core + SQL Server, generic repository, two migrations + seeding, exception middleware, Serilog, Scalar, Bruno requests |
 | 27 | `27.API` | Unit of work + transaction, Mapster mapping, category + todo item endpoint, AI chat endpoint (Groq), HTTP client factory |
 | 28 | `28.API` | JWT authentication: ASP.NET Core Identity, `AppUser`, `Update` migration for Identity tables, `TokenService`, login endpoint, `[Authorize]`, bearer scheme in Scalar, AI tools over the database |
+| 29 | `29.API` | Refresh tokens, cancellation tokens through repositories and controllers, MailKit email service with an HTML template, `IEmailService`, `/api/Auth/refresh-token` |
+| 30 | `30.API` | Pagination: `Pagination<T>` + `PaginationDetiles`, normalized titles for search, filtering and sorting in `TodoItemRepository`, 10k dummy items seeded in batches, deploy tooling (`dotnet-tools.json`) |
+
+## Session 30 in a nutshell
+
+`30.API` makes the list endpoints ready for large data:
+
+- **Pagination** — `Pagination<T>` carries `PageIndex`, `PageSize`, `Count`, `TotalPages`, `HasNext` / `HasPrevious`; `PaginationDetiles` carries the request (`PageIndex`, `PageSize`, `Search`, `Sort`, `IsCompleted`).
+- **Search** — `TodoItem.NormalizedTitle` is stored in upper case; the repository filters on it so search is case-insensitive.
+- **Sorting** — `dueAsc`, `dueDesc`, `title`, `createAtAsc`, and newest-first by default.
+- **Endpoint** — `POST /api/TodoItems/Pagination` returns one page plus the total count.
+- **Seed data** — startup inserts dummy todo items in batches of 1,000 until the table reaches 10,000, then clears the change tracker.
+- **Tooling** — `dotnet-tools.json` pins `dotnet-ef` for migrations.
+- **Secrets** — the connection string, JWT key, API key and email password are placeholders; fill in your own values locally.
+
+## Session 29 in a nutshell
+
+`29.API` hardens the auth flow and adds email:
+
+- **Refresh tokens** — `AppUser` stores `RefreshToken` + `RefreshTokenExpiresOn`; `TokenService` creates a 64-byte random token and the `UpdateUserWithRefreshToken` migration adds the columns.
+- **Refresh endpoint** — `POST /api/Auth/refresh-token` returns a new access token, rotating the refresh token when it is close to expiry.
+- **Cancellation** — `CancellationToken` flows from the controller through the repositories and `CommitAsync`; `ExceptionMiddleware` logs cancelled requests instead of treating them as errors.
+- **Email** — `IEmailService` + `EmailService` send HTML mail through MailKit/SMTP using `EmailSettings` from configuration.
+- **Secrets** — the email address and app password are placeholders in `appsettings.json`.
 
 ## Session 28 in a nutshell
 
@@ -119,7 +144,7 @@ database-backed API:
 
 ```
 C# basics ─► OOP ─► advanced C# ─► data access ─► HTML/CSS/JS ─► MVC/API
-   01–05      06–07      08–12         13–14         15–16       17–28
+   01–05      06–07      08–12         13–14         15–16       17–30
 ```
 
 Do the sessions in order — every web session reuses concepts from the C# ones.
@@ -129,10 +154,10 @@ lesson; use them for revision, not as a separate topic.
 ## Repo layout
 
 ```
-Depi-SHR5-SWD5-S1/          ← you are here (sessions 01–28)
+Depi-SHR5-SWD5-S1/          ← you are here (sessions 01–30)
 ├── 01. Csharp1/
 ├── ...
-├── 28.API/
+├── 30.API/
 ├── .gitignore
 ├── LICENSE
 └── README.md               ← this map
@@ -142,7 +167,7 @@ Other branches in this repository:
 
 | Branch | Contents |
 | ------ | -------- |
-| `Depi-SHR5-SWD5-S1` | **this section** — sessions 01–28 |
+| `Depi-SHR5-SWD5-S1` | **this section** — sessions 01–30 |
 | `Depi-SHR5-SWD5-S2` | sister section — sessions 01–33 (includes `ApiCall`, `MVC4`–`MVC9`, layered Web API, AI chat, JWT auth) |
 | `Depi-SHR4-SWD5` | graduated group — archived |
 | `main` | repo map + shared materials (`materials/`) |
